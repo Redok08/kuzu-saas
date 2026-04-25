@@ -1,0 +1,25 @@
+{
+  "name": "kuzu-saas",
+  "version": "1.0.0",
+  "description": "Self-hosted Graph Database as a Service (KùzuDB wrapper)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/",
+    "seed": "node src/seed.js"
+  },
+  "dependencies": {
+    "fastify": "^5.3.0",
+    "@fastify/cors": "^11.0.0",
+    "@fastify/rate-limit": "^10.0.0",
+    "@fastify/auth": "^5.0.0",
+    "@fastify/bearer-auth": "^10.0.0",
+    "better-sqlite3": "^11.7.0",
+    "kuzu": "^0.8.0",
+    "dotenv": "^16.4.0",
+    "nanoid": "^5.0.0"
+  },
+  "keywords": ["graph-database", "kuuzudb", "saas", "rest-api"],
+  "license": "MIT"
+}

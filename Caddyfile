@@ -1,0 +1,29 @@
+# Kùzu SaaS - Caddy Reverse Proxy Configuration
+# Copy this file and replace YOUR_DOMAIN with your actual domain
+
+# Production domain with auto-TLS
+# your-domain.com {
+#     reverse_proxy kuzu-saas:3000
+#     encode gzip
+#     header /api/* {
+#         Access-Control-Allow-Origin "*"
+#         Access-Control-Allow-Methods "GET, POST, DELETE, PUT, OPTIONS"
+#         Access-Control-Allow-Headers "Authorization, Content-Type"
+#     }
+#     rate_limit {
+#         zone dynamic {
+#             key {remote_host}
+#             events 100
+#             window 1m
+#         }
+#     }
+# }
+
+# Local development
+:80 {
+    reverse_proxy kuzu-saas:3000
+    encode gzip
+    log {
+        output file /data/access.log
+    }
+}
